@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans text-text-main bg-bg-app antialiased;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-sm 
+           transition-all duration-150 border-none cursor-pointer select-none;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled { @apply opacity-40 cursor-not-allowed transform-none; }
+
+  .btn-primary {
+    @apply btn bg-primary text-white;
+  }
+  .btn-primary:hover:not(:disabled) { @apply bg-primary-hover; }
+  .btn-primary:active:not(:disabled) { @apply bg-primary-active; }
+  .btn-primary:disabled { @apply bg-slate-300 text-slate-400; }
+
+  .btn-secondary {
+    @apply btn bg-slate-200 text-slate-700;
+  }
+  .btn-secondary:hover:not(:disabled) { @apply bg-slate-300; }
+
+  .btn-danger {
+    @apply btn bg-red-600 text-white;
+  }
+  .btn-danger:hover:not(:disabled) { @apply bg-red-700; }
+
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs rounded-md;
+  }
+
+  .input-field {
+    @apply w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm font-sans
+           bg-white text-text-main placeholder-slate-400
+           transition-all duration-150;
+  }
+  .input-field:focus {
+    @apply outline-none border-primary ring-2 ring-primary/20;
+  }
+
+  .card {
+    @apply bg-white rounded-xl shadow-card;
+  }
+
+  .data-table {
+    @apply w-full text-sm border-collapse;
+  }
+  .data-table th {
+    @apply px-3.5 py-2.5 text-left font-bold text-xs text-slate-600 bg-slate-100 border-b-2 border-border whitespace-nowrap;
+  }
+  .data-table td {
+    @apply px-3.5 py-2.5 border-b border-slate-100;
+  }
+  .data-table tbody tr:nth-child(even) {
+    @apply bg-slate-50/50;
+  }
+  .data-table tbody tr:hover {
+    @apply bg-emerald-50;
+  }
+
+  .stock-badge {
+    @apply inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+  .stock-badge.ok { @apply bg-emerald-100 text-emerald-800; }
+  .stock-badge.low { @apply bg-amber-100 text-amber-800; }
+  .stock-badge.out { @apply bg-red-100 text-red-800; }
+
+  .modal-overlay {
+    @apply fixed inset-0 z-50 flex items-center justify-center;
+  }
+  .modal-backdrop {
+    @apply absolute inset-0 bg-slate-900/50 backdrop-blur-sm;
+  }
+  .modal-box {
+    @apply relative bg-white rounded-xl w-[460px] max-w-[92vw] max-h-[90vh] overflow-y-auto shadow-modal;
+  }
+
+  .spinner::after {
+    content: '';
+    @apply inline-block w-4 h-4 border-2 border-transparent border-t-current rounded-full ml-1.5;
+    animation: spin 0.6s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+}

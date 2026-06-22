@@ -1,0 +1,31 @@
+# Generated / local-only artifacts
+node_modules/
+dist/
+evidence_review/
+__pycache__/
+
+# Automation and local credentials
+automation_prompt.md
+credentials.json
+token.json
+setup_drive.py
+upload_evidence.py
+upload_other_evidence.py
+update_excel.py
+update_other_excel.py
+run_single.py
+run_tests.py
+sync_results.py
+check_token.py
+debug_buttons.py
+drive_links.json
+other_drive_links.json
+
+# Excel backups / working files
+TestCase_AgenticAI.xlsx
+TestCase_AgenticAI_Backup.xlsx
+TestCase_AgenticAI_Backup_links.xlsx
+~$TestCase_AgenticAI.xlsx
+
+# Misc local folders
+**/.obsidian/
